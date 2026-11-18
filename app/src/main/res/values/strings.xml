@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">IHBIslandFootball</string>
+
+    <!-- Menú lateral (hamburguesa) -->
+    <string name="cabecera_drawer">IHB Island Football</string>
+    <string name="abrir_menu">Abrir menú</string>
+
+    <!-- Perfil (Actividad 1) -->
+    <string name="perfil_nombre">Iván Hernández Betancor</string>
+    <string name="avatar_desc">Foto de perfil del usuario</string>
+
+    <!-- Barra inferior (Actividad 4) -->
+    <string name="ruta_inicio">Inicio</string>
+    <string name="ruta_listado">Colección</string>
+    <string name="ruta_anadir">Añadir</string>
+    <string name="ruta_detalle">Detalle</string>
+
+    <!-- Formulario (Actividad 2) -->
+    <string name="formulario_titulo">Añadir camiseta</string>
+    <string name="campo_equipo">Equipo</string>
+    <string name="campo_temporada">Temporada (ej. 2002/03)</string>
+    <string name="campo_talla">Talla</string>
+    <string name="campo_estado">Estado de conservación</string>
+    <string name="campo_favorita">Marcar como favorita</string>
+    <string name="btn_guardar">Guardar camiseta</string>
+
+    <!-- Catálogo (Actividad 3) -->
+    <string name="info_camiseta">%1$s • %2$s • %3$s</string>
+    <string name="desc_favorito">Marcar como favorita</string>
+
+    <!-- Detalle (navegación con parámetro) -->
+    <string name="btn_volver">← Volver a la colección</string>
+    <string name="btn_eliminar">Eliminar camiseta</string>
+    <string name="detalle_cargando">Cargando datos de Room en segundo plano…</string>
+    <string name="detalle_no_encontrada">Camiseta no encontrada.</string>
+    <string name="detalle_temporada">Temporada: %1$s</string>
+    <string name="detalle_talla">Talla: %1$s</string>
+    <string name="detalle_estado">Estado: %1$s</string>
+    <string name="detalle_favorita">Camiseta favorita</string>
+    <string name="detalle_no_favorita">No está en favoritas</string>
+</resources>
