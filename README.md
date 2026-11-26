@@ -30,8 +30,8 @@ Los mockups del diseño inicial (UT1) están en Figma: https://www.figma.com/des
 | Pantalla del mockup UT1 | Estado en este MVP |
 |---|---|
 | **Inicio** | ✅ Implementada y adaptada: muestra el perfil del usuario (avatar circular y nombre) en lugar de las estadísticas y novedades del mockup |
-| **Colección** | ✅ Implementada y adaptada: lista de camisetas con `LazyColumn` y `Card` (en el mockup es una rejilla), con corazón de favorita |
-| **Detalle** | ✅ Implementada y adaptada: equipo, temporada, talla, estado y favorita, leídos de Room con el `id` de la ruta, y botón de eliminar |
+| **Colección** | ✅ Implementada y adaptada: lista de camisetas con `LazyColumn` y `Card` (en el mockup es una rejilla), con un balón ⚽ de favorita |
+| **Detalle** | ✅ Implementada y adaptada: equipo, temporada, talla, estado y favorita, leídos de Room con el `id` de la ruta, botón de eliminar y una imagen fija de una camiseta (`camiseta_barcelona`) a la derecha |
 | **Añadir** | ✅ Formulario para dar de alta camisetas (equipo, temporada, talla, estado y favorita) |
 | **Navegación** | ✅ Menú lateral (hamburguesa) y barra inferior con Inicio, Colección y Añadir |
 | **Escáner y Lista de deseos** | ⏳ Pospuestas: son pantallas secundarias que no forman parte de los contenidos de esta unidad |
@@ -85,6 +85,7 @@ app/src/main
 │   ├── MainActivity.kt                  # Crea CamisetaViewModel con su Factory
 │   ├── IHBApplication.kt                # Base de datos y repositorio (by lazy)
 │   ├── Pantallas.kt                     # PantallaInicio (perfil) y PantallaDetalleScreen
+│   ├── Ruta.kt                          # sealed class Ruta (+ Detalle con crearRuta)
 │   ├── model
 │   │   ├── CamisetaRepository.kt
 │   │   └── local
@@ -97,13 +98,17 @@ app/src/main
 │   │   ├── DetalleUIState.kt            # Cargando, Exito y Error
 │   │   ├── DetalleCamisetaViewModel.kt  # Carga asíncrona con Dispatchers.IO
 │   │   └── DetalleCamisetaViewModelFactory.kt
+│   ├── view
+│   │   ├── MenuLateral.kt               # Contenido del menú hamburguesa
+│   │   ├── BarraSuperior.kt             # TopAppBar con el botón ☰
+│   │   └── BarraInferior.kt             # NavigationBar
 │   ├── navigation
-│   │   └── Ruta.kt                      # sealed class Ruta (+ Detalle con crearRuta)
+│   │   └── NavegacionApp.kt             # NavHost con las rutas
 │   └── ui
 │       ├── screens
-│       │   ├── AppIHBMainScreen.kt      # Drawer, BottomBar, Scaffold y NavHost
-│       │   ├── FormularioScreen.kt
-│       │   └── ListaCamisetasScreen.kt  # Tarjetas con onClick hacia el detalle
+│       │   ├── AppIHBMainScreen.kt      # Drawer + Scaffold (pantalla principal)
+│       │   ├── ListaCamisetasScreen.kt  # Tarjetas con onClick hacia el detalle
+│       │   └── FormularioScreen.kt
 │       └── theme
 └── res/values
     ├── strings.xml                      # Todos los textos de la interfaz
@@ -114,10 +119,10 @@ app/src/main
 
 | Destino | Ruta | Pantalla |
 |---|---|---|
-| **Inicio** | `inicio` | `PantallaInicio` |
+| **Inicio** | `inicio` | `PantallaInicio` (en `Pantallas.kt`) |
 | **Colección** | `listado` | `ListaCamisetasScreen` |
 | **Añadir** | `alta` | `FormularioScreen` |
-| **Detalle** | `detalle/{camisetaId}` | `PantallaDetalleScreen` |
+| **Detalle** | `detalle/{camisetaId}` | `PantallaDetalleScreen` (en `Pantallas.kt`) |
 
 El botón de hamburguesa (☰) de la barra superior abre el menú lateral. También se abre deslizando desde el borde izquierdo. Las tres primeras rutas están en el menú lateral y en la barra inferior. El destino de detalle no aparece en ninguno: solo se llega a él pulsando una tarjeta de la colección.
 
@@ -128,11 +133,6 @@ Los colores de la aplicación están en `app/src/main/res/values/colors.xml`. Lo
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="ihb_navy">#1F3A5F</color>
@@ -152,7 +152,7 @@ Los colores de la aplicación están en `app/src/main/res/values/colors.xml`. Lo
 1. Al abrir la app por primera vez, "Colección" está vacía.
 2. Entra en "Añadir" (☰ o barra inferior): el botón "Guardar camiseta" está deshabilitado hasta rellenar los cuatro campos.
 3. Guarda una camiseta: la app pasa a "Colección" y la muestra.
-4. Pulsa el corazón: se pone rojo (actualización en Room).
+4. Pulsa el balón ⚽: se enciende (actualización en Room) y se apaga al volver a pulsarlo.
 5. Pulsa la tarjeta: se abre el detalle con el `id` recibido por la ruta (se ve un segundo el indicador de carga).
 6. Desde el detalle puedes eliminar la camiseta (borrado en Room).
 7. **Cierra la app del todo** y vuelve a abrirla: las camisetas y sus favoritos siguen ahí.
@@ -175,10 +175,10 @@ Mockups de la UT1 (Figma): https://www.figma.com/design/0ui8Y73hg1XcXGkimhoWLa/I
 
 Durante el desarrollo de IHB Island Football he utilizado Gemini y Claude como herramientas de apoyo:
 
-| Herramienta | Uso realizado |
-|---|---|
-| **Gemini** | Lo utilicé para crear una primera versión de un `README.md` de alto nivel, utilizando la información de mi idea de proyecto y la fotografía que proporcioné como referencia. |
-| **Claude (Anthropic)** | Lo utilicé como apoyo para trabajar el diseño de las pantallas, especialmente la combinación de colores llamativos de la aplicación, que aporta personalidad a la interfaz. También lo utilicé para revisar las carpetas y subcarpetas del proyecto, comprobar que estuvieran incluidos los elementos necesarios y verificar que la estructura y el contenido respondieran a los requisitos solicitados. |
+| Herramienta | Uso realizado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Gemini** | Lo utilicé para crear una primera versión de un `README.md` de alto nivel, utilizando la información de mi idea de proyecto y la fotografía que proporcioné como referencia.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Claude (Anthropic)** | Lo utilicé como apoyo para trabajar el diseño de las pantallas, especialmente la combinación de colores llamativos de la aplicación, que aporta personalidad a la interfaz. Le indiqué que en mi caso iba a usar la arquitectura MVVM y le pedí que se fijara en que las carpetas y subcarpetas estuvieran bien organizadas (`model`, `viewmodel`, `view`, `navigation` y `ui`). También lo utilicé para comprobar que estuvieran incluidos los elementos necesarios y verificar que la estructura y el contenido respondieran a los requisitos solicitados. También le pedí que cambiara el botón de favorita: Le dije quiero tener un Balon como puedo pasar de un corazón a un balón de fútbol , que se enciende al pulsarlo (sigue guardando el cambio en Room igual que antes). |
 
 Las herramientas de IA se utilizaron como apoyo durante el desarrollo. He revisado las propuestas y el resultado del proyecto, y soy responsable de comprobar y entender el código y los elementos que entrego.
 

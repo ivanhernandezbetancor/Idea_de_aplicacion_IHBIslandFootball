@@ -30,4 +30,5 @@ class MainActivity : ComponentActivity() {
                 AppIHBMainScreen(viewModel = viewModel)
             }
         }
-    }}
+    }
+}

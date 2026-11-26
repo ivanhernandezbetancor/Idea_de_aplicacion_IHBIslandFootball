@@ -24,9 +24,9 @@ class DetalleCamisetaViewModel(
         viewModelScope.launch {
             _uiState.value = DetalleUiState.Cargando
 
-            // Lectura de la base de datos en segundo plano
+            // Lectura de la base de datos en segundo plano (el delay simula una carga lenta para ver el estado Cargando)
             val resultado = withContext(Dispatchers.IO) {
-                delay(1000) // Simulación para poder ver el indicador de carga
+                delay(1000)
                 repository.obtenerPorId(camisetaId)
             }
 

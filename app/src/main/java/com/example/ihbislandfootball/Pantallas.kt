@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -39,21 +41,23 @@ import com.example.ihbislandfootball.model.local.CamisetaEntity
 import com.example.ihbislandfootball.viewmodel.DetalleCamisetaViewModel
 import com.example.ihbislandfootball.viewmodel.DetalleUiState
 
-// Actividad 4: pantalla de la ruta inicio -> muestra el perfil del usuario.
-// El tamaño del avatar se calcula según el espacio disponible,
-// así no se rompe al girar la pantalla ni en móviles pequeños.
+// Inicio: perfil del usuario. El avatar se calcula según el espacio disponible
+// y la pantalla hace scroll, así no se rompe al girar el móvil.
 @Composable
 fun PantallaInicio() {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
-            .padding(24.dp)
     ) {
-        val tamanoAvatar = minOf(maxWidth, maxHeight * 0.6f)
+        val tamanoAvatar = minOf(maxWidth * 0.6f, maxHeight * 0.5f)
 
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
         ) {
@@ -66,7 +70,7 @@ fun PantallaInicio() {
                     .border(4.dp, colorResource(R.color.ihb_gold), CircleShape)
             )
             Text(
-                text = stringResource(id = R.string.perfil_nombre),
+                text = stringResource(R.string.perfil_nombre),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Color.White,
                 fontWeight = FontWeight.Bold
@@ -75,7 +79,7 @@ fun PantallaInicio() {
     }
 }
 
-// Actividad 7: detalle de una camiseta. Recibe el id por la ruta y no conoce el NavController.
+// Detalle de una camiseta. Recibe el id por la ruta y no conoce el NavController.
 @Composable
 fun PantallaDetalleScreen(
     camisetaId: Int,
@@ -141,30 +145,41 @@ private fun DetalleCargando() {
 @Composable
 private fun DetalleTarjeta(camiseta: CamisetaEntity) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
+        Row(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = camiseta.equipo, style = MaterialTheme.typography.headlineMedium)
-            Text(
-                text = stringResource(R.string.detalle_temporada, camiseta.temporada),
-                style = MaterialTheme.typography.bodyLarge
-            )
-            Text(
-                text = stringResource(R.string.detalle_talla, camiseta.talla),
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                text = stringResource(R.string.detalle_estado, camiseta.estado),
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                text = if (camiseta.esFavorita) {
-                    stringResource(R.string.detalle_favorita)
-                } else {
-                    stringResource(R.string.detalle_no_favorita)
-                },
-                style = MaterialTheme.typography.bodySmall
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(text = camiseta.equipo, style = MaterialTheme.typography.headlineMedium)
+                Text(
+                    text = stringResource(R.string.detalle_temporada, camiseta.temporada),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    text = stringResource(R.string.detalle_talla, camiseta.talla),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = stringResource(R.string.detalle_estado, camiseta.estado),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = if (camiseta.esFavorita) {
+                        stringResource(R.string.detalle_favorita)
+                    } else {
+                        stringResource(R.string.detalle_no_favorita)
+                    },
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+            // Imagen fija a la derecha (res/drawable/camiseta_barcelona.png)
+            Image(
+                painter = painterResource(id = R.drawable.camiseta_barcelona),
+                contentDescription = stringResource(R.string.camiseta_img_desc),
+                modifier = Modifier.size(110.dp)
             )
         }
     }

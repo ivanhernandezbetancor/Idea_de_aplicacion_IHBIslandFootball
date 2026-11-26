@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 class CamisetaViewModel(private val repository: CamisetaRepository) : ViewModel() {
 
-    // Convierte el Flow de Room en un StateFlow que Compose puede observar
+    // Lista de la colección: el Flow de Room convertido en StateFlow para la UI
     val listaCamisetas: StateFlow<List<CamisetaEntity>> = repository.todasCamisetas
         .stateIn(
             scope = viewModelScope,

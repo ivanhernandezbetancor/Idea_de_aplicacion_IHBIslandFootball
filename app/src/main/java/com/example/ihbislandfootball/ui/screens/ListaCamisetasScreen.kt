@@ -8,11 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,14 +16,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ihbislandfootball.R
 import com.example.ihbislandfootball.viewmodel.CamisetaViewModel
 
-// Catálogo dinámico con LazyColumn (datos de Room). Al pulsar una Card se avisa con onCamisetaClick.
+// Colección: LazyColumn con los datos de Room.
+// Al pulsar una Card se avisa con onCamisetaClick.
 @Composable
 fun ListaCamisetasScreen(
     viewModel: CamisetaViewModel,
@@ -68,11 +66,12 @@ fun ListaCamisetasScreen(
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
+                    // Balón: encendido (opaco) si es favorita, apagado (casi transparente) si no
                     IconButton(onClick = { viewModel.conmutarFavorita(camiseta) }) {
-                        Icon(
-                            imageVector = if (camiseta.esFavorita) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = stringResource(R.string.desc_favorito),
-                            tint = if (camiseta.esFavorita) Color.Red else Color.Gray
+                        Text(
+                            text = stringResource(R.string.icono_balon),
+                            fontSize = 26.sp,
+                            modifier = Modifier.alpha(if (camiseta.esFavorita) 1f else 0.25f)
                         )
                     }
                 }

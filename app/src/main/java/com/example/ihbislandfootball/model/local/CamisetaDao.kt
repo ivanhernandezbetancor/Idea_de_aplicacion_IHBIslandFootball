@@ -27,4 +27,3 @@ interface CamisetaDao {
     @Delete
     suspend fun eliminar(camiseta: CamisetaEntity)
 }
-

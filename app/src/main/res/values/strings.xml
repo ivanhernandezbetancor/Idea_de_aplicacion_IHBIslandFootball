@@ -7,6 +7,7 @@
 
     <!-- Perfil (Actividad 1) -->
     <string name="perfil_nombre">Iván Hernández Betancor</string>
+    <string name="camiseta_img_desc">Camiseta del FC Barcelona</string>
     <string name="avatar_desc">Foto de perfil del usuario</string>
 
     <!-- Barra inferior (Actividad 4) -->
@@ -26,7 +27,9 @@
 
     <!-- Catálogo (Actividad 3) -->
     <string name="info_camiseta">%1$s • %2$s • %3$s</string>
-    <string name="desc_favorito">Marcar como favorita</string>
+    <string name="icono_balon">⚽</string>
+
+
 
     <!-- Detalle (navegación con parámetro) -->
     <string name="btn_volver">← Volver a la colección</string>

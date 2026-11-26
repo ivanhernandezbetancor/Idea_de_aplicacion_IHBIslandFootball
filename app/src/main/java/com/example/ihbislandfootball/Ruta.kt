@@ -1,4 +1,4 @@
-package com.example.ihbislandfootball.navigation
+package com.example.ihbislandfootball
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
