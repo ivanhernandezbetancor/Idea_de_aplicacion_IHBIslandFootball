@@ -167,7 +167,10 @@ Mockups de la UT1 (Figma): https://www.figma.com/design/0ui8Y73hg1XcXGkimhoWLa/I
 
 | Mockup UT1 | Pixel 4 · API 29 | Pixel 7 · API 34 |
 |:---:|:---:|:---:|
-| <img src="docs/capturas/mockup_inicio.png" width="220" alt="Mockup de la pantalla de inicio"> | <img src="docs/capturas/pixel4_api29_inicio.png" width="220" alt="Inicio en el Pixel 4 con API 29"> | <img src="docs/capturas/pixel7_api34_inicio.png" width="220" alt="Inicio en el Pixel 7 con API 34"> |
+|<img width="1005" height="506" alt="mockup_inicio" src="https://github.com/user-attachments/assets/3b59276d-1ab4-49a0-aa28-cbaa9f37f060" />
+ width="220" alt="Mockup de la pantalla de inicio"> | <img width="447" height="802" alt="pixel4_api29_inicio" src="https://github.com/user-attachments/assets/bbfa79fa-20ca-4a72-80a5-4ec0175d2be6" />
+ width="220" alt="Inicio en el Pixel 4 con API 29"> | <img width="555" height="821" alt="pixel7_api34_inicio" src="https://github.com/user-attachments/assets/56882c8e-f81b-4acb-9c4d-39d26a7fe687" />
+ width="220" alt="Inicio en el Pixel 7 con API 34"> |
 
 **Diferencias:** el mockup tiene barra superior con logo, estadísticas de la vitrina y novedades, y una barra inferior de cinco pestañas. El MVP muestra el perfil del usuario, una barra superior con el botón de hamburguesa (☰) que abre el menú lateral, y una barra inferior de tres pestañas (Inicio, Colección y Añadir). El resultado es el mismo en los dos emuladores: la interfaz se adapta al tamaño de pantalla y los colores (dorado y negro) respetan el diseño.
 
