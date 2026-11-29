@@ -21,7 +21,7 @@ import com.example.ihbislandfootball.viewmodel.DetalleCamisetaViewModelFactory
 
 // NavHost con las rutas de la app
 @Composable
-fun NavigacionApp(
+fun NavegacionApp(
     navController: NavHostController,
     camisetaViewModel: CamisetaViewModel,
     modifier: Modifier = Modifier
