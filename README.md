@@ -180,6 +180,17 @@ Durante el desarrollo de IHB Island Football he utilizado Gemini y Claude como h
 | **Gemini** | Lo utilicé para crear una primera versión de un `README.md` de alto nivel, utilizando la información de mi idea de proyecto y la fotografía que proporcioné como referencia.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | **Claude (Anthropic)** | Lo utilicé como apoyo para trabajar el diseño de las pantallas, especialmente la combinación de colores llamativos de la aplicación, que aporta personalidad a la interfaz. Le indiqué que en mi caso iba a usar la arquitectura MVVM y le pedí que se fijara en que las carpetas y subcarpetas estuvieran bien organizadas (`model`, `viewmodel`, `view`, `navigation` y `ui`). También lo utilicé para comprobar que estuvieran incluidos los elementos necesarios y verificar que la estructura y el contenido respondieran a los requisitos solicitados. También le pedí que cambiara el botón de favorita: Le dije quiero tener un Balon como puedo pasar de un corazón a un balón de fútbol , que se enciende al pulsarlo (sigue guardando el cambio en Room igual que antes). |
 
+### Prompts utilizados
+
+**Gemini** (estilo de imagen)
+> Te acabo de pasar una imagen de Pinterest quiero que uses el mismo estilo de imagen que encaje con una aplicación de coleccionismo de camisetas de fútbol y aplícalo a mi foto para la idea de proyecto de «IHB Island Football».
+
+**Claude** (diseño, arquitectura y revisión)
+> 1. Ayúdame a trabajar el diseño de las pantallas, especialmente la combinación de colores llamativos que dé personalidad a la interfaz.
+> 2. Voy a usar la arquitectura MVVM: fíjate en que las carpetas y subcarpetas estén bien organizadas (model, viewmodel, view, navigation y ui).
+> 3. Comprueba que estén incluidos los elementos necesarios y que la estructura y el contenido respondan a los requisitos de la actividad.
+> 4. Quiero cambiar el corazón de favorita por un balón de fútbol que se encienda al pulsarlo, guardando el cambio en Room como antes.
+
 Las herramientas de IA se utilizaron como apoyo durante el desarrollo. He revisado las propuestas y el resultado del proyecto, y soy responsable de comprobar y entender el código y los elementos que entrego.
 
 ## 🚀 Cómo ejecutarlo
